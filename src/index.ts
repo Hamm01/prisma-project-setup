@@ -10,6 +10,17 @@ async function main() {
     }
   })
   console.log('user Created', user)
+
+  const course = await prisma.course.create({
+    data: {
+      title: 'Digital marketing',
+      description: 'A good digital marketer made that',
+      price: 19.99,
+      imageLink: 'https://google.com',
+      published: true
+    }
+  })
+  console.log('course Created', course)
 }
 
 main()
