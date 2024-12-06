@@ -21,6 +21,14 @@ async function main() {
     }
   })
   console.log('course Created', course)
+
+  const purchase = await prisma.purchase.create({
+    data: {
+      userId: user.id,
+      courseId: course.id
+    }
+  })
+  console.log('purchased course', purchase)
 }
 
 main()
