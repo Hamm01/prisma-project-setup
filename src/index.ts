@@ -30,15 +30,25 @@ async function main() {
   // })
   // console.log('purchased course', purchase)
 
-  const userWithCourse = await prisma.user.findUnique({
-    where: { id: '68a9869a92e764bd76a2e375' },
+  // const userWithCourse = await prisma.user.findUnique({
+  //   where: { id: '68a9869a92e764bd76a2e375' },
+  //   include: {
+  //     purchases: {
+  //       include: { Course: true }
+  //     }
+  //   }
+  // })
+  // console.log(userWithCourse?.purchases.map(p => p.Course))
+
+  const courseWithUsers = await prisma.course.findUnique({
+    where: { id: '68a9869a92e764bd76a2e376' }, //here is course.id
     include: {
       purchases: {
-        include: { Course: true }
+        include: { User: true }
       }
     }
   })
-  console.log(userWithCourse?.purchases.map(p => p.Course))
+  console.log(courseWithUsers?.purchases.map(p => p.User))
 }
 
 main()
